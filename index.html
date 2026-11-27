@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMENLINK — Lighting Software</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Orbitron:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#050d1a;--bg2:#0b2a3f;--a:#ff3b4e;--b:#25d07c;--gold:#ffd36b;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--tx:#eef6ff;--mute:#9db4c8}
+body.normal{--bg1:#07071a;--bg2:#1a1050;--a:#5ad1ff;--b:#8b7bff;--gold:#c9b8ff}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--tx);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden}
+.aurora{position:fixed;inset:-20%;z-index:0;filter:blur(70px);opacity:.55;pointer-events:none}
+.aurora i{position:absolute;width:45vw;height:45vw;border-radius:50%;animation:drift 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:var(--a);left:5%;top:10%;opacity:.35}
+.aurora i:nth-child(2){background:var(--b);right:5%;top:30%;animation-delay:-6s;opacity:.35}
+.aurora i:nth-child(3){background:var(--gold);left:35%;bottom:0;animation-delay:-11s;opacity:.2}
+@keyframes drift{to{transform:translate(12vw,-8vh) scale(1.25)}}
+#snow{position:fixed;inset:0;z-index:50;pointer-events:none}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px 5vw;background:rgba(5,13,26,.55);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font:900 20px Orbitron;letter-spacing:.18em;color:#fff;text-decoration:none}
+.logo b{color:var(--a)}
+nav{display:flex;gap:6px;margin-left:auto}
+nav a{color:var(--mute);text-decoration:none;padding:8px 14px;border-radius:99px;font-size:14px;transition:.2s}
+nav a:hover,nav a.on{color:#fff;background:var(--glass)}
+.btn{cursor:pointer;border:0;border-radius:99px;padding:10px 20px;font:600 14px Inter;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 6px 24px -6px var(--a);transition:.2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn.ghost{background:var(--glass);box-shadow:none;border:1px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:12px}
+main{position:relative;z-index:10;max-width:1150px;margin:auto;padding:30px 5vw 90px}
+.tile{position:relative;margin:70px auto 40px;padding:70px 30px 60px;text-align:center;border-radius:28px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:0 30px 80px -30px #000,inset 0 1px 0 rgba(255,255,255,.2)}
+.tile h1{font:900 clamp(38px,9vw,104px) Orbitron;letter-spacing:.12em;background:linear-gradient(90deg,#fff,var(--gold),var(--a),#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:300%}}
+.tile p{color:var(--mute);margin:16px auto 28px;max-width:560px;font-size:18px}
+.cap{display:none;position:absolute;left:14px;right:14px;top:-16px;height:30px;background:#fff;border-radius:40px 40px 14px 14px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.cap:before,.cap:after{content:"";position:absolute;background:#fff;border-radius:50%;top:-14px;width:90px;height:40px}
+.cap:before{left:12%}.cap:after{right:18%;width:130px;top:-20px;height:46px}
+body.xmas .cap{display:block}
+.lights{display:none;position:absolute;left:0;right:0;top:-2px;justify-content:space-around}
+body.xmas .lights{display:flex}
+.lights i{width:11px;height:11px;border-radius:50%;margin-top:18px;background:var(--c);box-shadow:0 0 14px 4px var(--c);animation:tw 1.6s infinite}
+@keyframes tw{50%{opacity:.25}}
+.trees{display:none;justify-content:space-between;align-items:flex-end;pointer-events:none;margin-top:-20px}
+body.xmas .trees{display:flex}
+.trees svg{height:150px;width:auto;filter:drop-shadow(0 0 20px rgba(37,208,124,.35))}
+.trees svg:nth-child(2n){height:110px}
+.bulb{animation:tw 1.4s infinite}
+h2{font:600 28px Orbitron;margin:30px 0 20px;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.card{border-radius:20px;overflow:hidden;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-8px);border-color:var(--a);box-shadow:0 20px 50px -20px var(--a)}
+.card .img{height:160px;background:linear-gradient(135deg,var(--a),var(--b)) center/cover;display:grid;place-items:center;font-size:54px}
+.card .bd{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card p{color:var(--mute);font-size:14px;flex:1}
+.price{font:600 22px Orbitron;color:var(--gold)}
+.news{padding:22px;margin-bottom:16px}
+.news small{color:var(--a)}
+.panel{padding:24px;margin-bottom:24px;border-radius:20px;background:var(--glass);border:1px solid var(--line)}
+input,textarea{width:100%;margin:6px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:#fff;font:14px Inter}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw .on{outline:2px solid var(--gold)}
+#loader{position:fixed;inset:0;z-index:100;background:#030914;display:grid;place-items:center;text-align:center;transition:opacity .8s,visibility .8s}
+#loader.out{opacity:0;visibility:hidden}
+#loader .ring{width:130px;height:130px;margin:0 auto 26px;border-radius:50%;border:3px solid transparent;border-top-color:var(--a);border-bottom-color:var(--b);animation:spin 1.2s linear infinite;position:relative}
+#loader .ring:after{content:"";position:absolute;inset:18px;border-radius:50%;border:3px solid transparent;border-left-color:var(--gold);animation:spin 1.8s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loader h3{font:900 34px Orbitron;letter-spacing:.3em;animation:pop 1.2s both}
+@keyframes pop{from{opacity:0;letter-spacing:1em;filter:blur(10px)}}
+.bar{width:240px;height:4px;margin:22px auto 0;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--gold),var(--b));animation:load 2.6s ease-out forwards}
+@keyframes load{to{width:100%}}
+.muted{color:var(--mute)}
+@media(max-width:700px){nav a{padding:6px 8px;font-size:12px}.logo{font-size:14px}}
+</style>
+</head>
+<body class="xmas">
+<div class="aurora"><i></i><i></i><i></i></div>
+<canvas id="snow"></canvas>
+<div id="loader"><div><div class="ring"></div><h3>LUMENLINK</h3><div class="bar"><i></i></div></div></div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="tree" viewBox="0 0 100 130">
+<polygon points="50,4 78,44 22,44" fill="#1b8a52"/><polygon points="50,24 88,76 12,76" fill="#17a05d"/><polygon points="50,48 96,112 4,112" fill="#25d07c"/>
+<rect x="43" y="112" width="14" height="16" fill="#7a4a2a"/>
+<polygon points="50,0 54,9 63,9 56,14 59,22 50,17 41,22 44,14 37,9 46,9" fill="#ffd36b"/>
+<circle class="bulb" cx="42" cy="38" r="3" fill="#ff3b4e"/><circle class="bulb" cx="58" cy="60" r="3" fill="#ffd36b" style="animation-delay:.4s"/><circle class="bulb" cx="36" cy="82" r="3.5" fill="#5ad1ff" style="animation-delay:.8s"/><circle class="bulb" cx="66" cy="96" r="3.5" fill="#ff3b4e" style="animation-delay:.2s"/><circle class="bulb" cx="24" cy="104" r="3" fill="#ffd36b" style="animation-delay:.6s"/>
+</symbol></defs></svg>
+
+<header>
+  <a class="logo" href="#home">LUMEN<b>LINK</b></a>
+  <nav id="nav"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#news">News</a><a href="#staff" id="staffLink" style="display:none">Staff</a></nav>
+  <button class="btn" id="authBtn">Sign in with Google</button>
+</header>
+<main id="app"></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ====== CONFIG: paste your Supabase values ====== */
+const CFG={url:'YOUR_SUPABASE_URL',key:'YOUR_SUPABASE_ANON_KEY',staff:'jesseartpowell@gmail.com'};
+const sb=CFG.url.startsWith('http')?supabase.createClient(CFG.url,CFG.key):null;
+const S={user:null,theme:'christmas',products:[],news:[]};
+const demo={products:[{id:1,name:'LumenStudio Pro',price:149,description:'Pro timeline lighting designer with DMX, Art-Net and sACN output.',image_url:'',checkout_url:''},{id:2,name:'PixelPulse',price:79,description:'Audio-reactive LED effects engine for shows and stages.',image_url:'',checkout_url:''},{id:3,name:'SceneVault',price:39,description:'Cue and preset library for live lighting operators.',image_url:'',checkout_url:''}],news:[{id:1,title:'Welcome to LUMENLINK',body:'Our new store is live. Connect Supabase to manage your own products and news.',created_at:new Date().toISOString()}]};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isStaff=()=>S.user&&S.user.email&&S.user.email.toLowerCase()===CFG.staff;
+
+/* ---- snow / sparkles ---- */
+const cv=$('#snow'),cx=cv.getContext('2d');let fl=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}
+addEventListener('resize',size);size();
+for(let i=0;i<150;i++)fl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*3+.8,v:Math.random()+.4,p:Math.random()*6});
+(function snow(t=0){cx.clearRect(0,0,cv.width,cv.height);const x=document.body.classList.contains('xmas');
+fl.forEach(f=>{f.y+=x?f.v*1.2:-f.v*.4;f.x+=Math.sin(t/1200+f.p)*.6;if(f.y>cv.height+5)f.y=-5;if(f.y<-5)f.y=cv.height+5;
+cx.beginPath();cx.arc(f.x,f.y,x?f.r:f.r*.6,0,7);cx.fillStyle=x?'rgba(255,255,255,.88)':'rgba(140,200,255,.5)';cx.shadowBlur=x?6:12;cx.shadowColor='#fff';cx.fill()});
+requestAnimationFrame(snow)})();
+
+/* ---- theme ---- */
+function applyTheme(){document.body.classList.toggle('xmas',S.theme==='christmas');document.body.classList.toggle('normal',S.theme!=='christmas');
+document.title=S.theme==='christmas'?'🎄 LUMENLINK — Merry Lighting':'LUMENLINK — Lighting Software'}
+
+/* ---- data ---- */
+async function load(){
+ if(!sb){S.products=demo.products;S.news=demo.news;return}
+ const [p,n,t]=await Promise.all([sb.from('products').select('*').order('created_at',{ascending:false}),sb.from('announcements').select('*').order('created_at',{ascending:false}),sb.from('settings').select('theme').eq('id',1).maybeSingle()]);
+ S.products=p.data||[];S.news=n.data||[];if(t.data)S.theme=t.data.theme;
+}
+async function auth(){
+ if(!sb)return;const{data}=await sb.auth.getSession();S.user=data.session?.user||null;
+ sb.auth.onAuthStateChange((_e,s)=>{S.user=s?.user||null;ui();route()});
+}
+function ui(){$('#authBtn').textContent=S.user?'Sign out':'Sign in with Google';$('#staffLink').style.display=isStaff()?'':'none'}
+$('#authBtn').onclick=async()=>{
+ if(!sb)return alert('Add your Supabase URL and anon key in index.html first.');
+ if(S.user)await sb.auth.signOut();else await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});
+};
+
+/* ---- views ---- */
+const trees=n=>`<div class="trees">${Array.from({length:n},()=>'<svg viewBox="0 0 100 130"><use href="#tree"/></svg>').join('')}</div>`;
+const lights='<div class="lights">'+['#ff3b4e','#ffd36b','#25d07c','#5ad1ff'].flatMap(c=>[c,c,c]).map((c,i)=>`<i style="--c:${c};animation-delay:${i*.15}s"></i>`).join('')+'</div>';
+const card=p=>`<div class="card"><div class="img" style="${p.image_url?`background-image:url('${esc(p.image_url)}')`:''}">${p.image_url?'':'💡'}</div><div class="bd"><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="price">$${esc(p.price)}</div><button class="btn" onclick="buy(${p.id})">Buy now</button></div></div>`;
+const newsItem=a=>`<div class="card news"><small>${new Date(a.created_at).toLocaleDateString()}</small><h3>${esc(a.title)}</h3><p>${esc(a.body)}</p></div>`;
+window.buy=id=>{const p=S.products.find(x=>x.id===id);if(!p)return;
+ if(p.checkout_url)window.open(p.checkout_url,'_blank','noopener');else location.href='mailto:'+CFG.staff+'?subject='+encodeURIComponent('Order: '+p.name)};
+
+const views={
+ home:()=>`<section class="tile"><div class="cap"></div>${lights}<h1>LUMENLINK</h1><p>${S.theme==='christmas'?'Light up the holidays with professional lighting software.':'Professional lighting software for shows, stages and spaces.'}</p><a class="btn" href="#shop">Explore software</a> <a class="btn ghost" href="#news">Latest news</a></section>${trees(7)}
+  <h2>Featured</h2><div class="grid">${S.products.slice(0,3).map(card).join('')||'<p class="muted">No products yet.</p>'}</div>
+  <h2>Announcements</h2>${S.news.slice(0,2).map(newsItem).join('')}`,
+ shop:()=>`<h2>Software Store</h2><div class="grid">${S.products.map(card).join('')||'<p class="muted">No products yet.</p>'}</div>`,
+ news:()=>`<h2>News &amp; Announcements</h2>${S.news.map(newsItem).join('')||'<p class="muted">Nothing yet.</p>'}`,
+ staff:()=>{
+  if(!S.user)return'<div class="panel"><h2>Staff</h2><p class="muted">Sign in with Google to continue.</p></div>';
+  if(!isStaff())return'<div class="panel"><h2>Access denied</h2><p class="muted">This account is not authorised for the staff panel.</p></div>';
+  return`<h2>Staff Panel</h2>
+  <div class="panel"><h3>Site theme</h3><br><div class="sw"><button class="btn ${S.theme==='christmas'?'on':'ghost'}" onclick="setTheme('christmas')">🎄 Christmas</button><button class="btn ${S.theme!=='christmas'?'on':'ghost'}" onclick="setTheme('normal')">✨ Normal</button></div></div>
+  <div class="panel"><h3>Add product</h3><input id="pn" placeholder="Name"><input id="pp" type="number" placeholder="Price (USD)"><textarea id="pd" rows="3" placeholder="Description"></textarea><input id="pi" placeholder="Image URL (optional)"><input id="pc" placeholder="Checkout link (Stripe/PayPal/etc.)"><button class="btn" onclick="addProduct()">Add product</button></div>
+  <div class="panel"><h3>Post announcement</h3><input id="an" placeholder="Title"><textarea id="ab" rows="3" placeholder="Message"></textarea><button class="btn" onclick="addNews()">Publish</button></div>
+  <div class="panel"><h3>Products</h3>${S.products.map(p=>`<div class="row"><span>${esc(p.name)} — $${esc(p.price)}</span><button class="btn sm ghost" onclick="del('products',${p.id})">Delete</button></div>`).join('')}</div>
+  <div class="panel"><h3>Announcements</h3>${S.news.map(a=>`<div class="row"><span>${esc(a.title)}</span><button class="btn sm ghost" onclick="del('announcements',${a.id})">Delete</button></div>`).join('')}</div>`}
+};
+function route(){const r=(location.hash||'#home').slice(1);const v=views[r]?r:'home';
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+ $('#app').innerHTML=views[v]();scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---- staff actions (server-side RLS enforces access) ---- */
+async function run(q){if(!sb)return alert('Connect Supabase first.');const{error}=q;if(error)return alert(error.message);await load();route()}
+window.setTheme=async t=>{S.theme=t;applyTheme();if(sb)await run(await sb.from('settings').upsert({id:1,theme:t}));else route()};
+window.addProduct=()=>run(sb&&sb.from('products').insert({name:$('#pn').value,price:+$('#pp').value||0,description:$('#pd').value,image_url:$('#pi').value||null,checkout_url:$('#pc').value||null}));
+window.addNews=()=>run(sb&&sb.from('announcements').insert({title:$('#an').value,body:$('#ab').value}));
+window.del=(t,id)=>confirm('Delete?')&&run(sb.from(t).delete().eq('id',id));
+
+(async()=>{
+ try{await Promise.all([auth(),load()])}catch(e){console.error(e);S.products=demo.products;S.news=demo.news}
+ applyTheme();ui();route();
+ setTimeout(()=>$('#loader').classList.add('out'),2900);
+})();
+</script>
+</body>
+</html>
